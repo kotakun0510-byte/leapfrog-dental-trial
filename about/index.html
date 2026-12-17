@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>医院紹介・アクセス｜○○歯科医院（仮）</title>
+<meta name="description" content="院長のあいさつ、院内の特徴、所在地と道順、診療時間のご案内です。">
+<link rel="preload" href="../assets/fonts/NotoSansJP-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/NotoSerifJP-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html" data-clinic="name">○○歯科医院（仮）</a>
+    <div class="header-right"><nav class="main-nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="../index.html">トップ</a></li>
+        <li><a href="../services/index.html">診療案内・料金</a></li>
+        <li><a href="index.html" aria-current="page">医院紹介・アクセス</a></li>
+        <li><a href="../contact/index.html">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-fill header-tel js-tel" href="tel:0000000000"><span class="tel-text">電話する</span></a></div>
+    <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="メインメニュー（スマホ）">
+    <div class="container">
+      <ul>
+        <li><a href="../index.html">トップ</a></li>
+        <li><a href="../services/index.html">診療案内・料金</a></li>
+        <li><a href="index.html" aria-current="page">医院紹介・アクセス</a></li>
+        <li><a href="../contact/index.html">お問い合わせ</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <div class="page-head">
+    <div class="container">
+      <h1 class="page-title fade-up">医院紹介・アクセス</h1>
+      <p class="lead fade-up d1">院長のあいさつと院内の特徴、医院までの道順をご案内します。</p>
+    </div>
+  </div>
+
+  <!-- 医院紹介 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="sec-title">医院紹介</h2>
+      <div class="narrow">
+        <p>当院は、住宅街の中で一般歯科と予防歯科を案内する、小規模な歯科医院です。大きな医院ではない分、一人ひとりの方と落ち着いて向き合える環境を大切にしています。</p>
+        <p>歯科医院に足が向かない理由の多くは、痛みへの不安と、何をされるか分からない不安だと思います。だからこそ、説明の時間を惜しまず、納得いただいてから進める診療を心がけています。初めての方も、どうぞ気兼ねなくご相談ください。</p>
+      </div>
+      <p class="greeting-sign">院長 <span data-clinic="director">○○ ○○（仮）</span></p>
+
+      <div class="features-layout">
+      <div class="values">
+        <div class="value">
+          <h3 class="sub-title">自然光の入る院内</h3>
+          <p>待合室と診察室には窓からの光が入り、明るく静かな空間を保っています。</p>
+        </div>
+        <div class="value">
+          <h3 class="sub-title">間仕切りのある診察席</h3>
+          <p>診察席どうしの間には仕切りを設け、周囲を気にせず過ごせるようにしています。</p>
+        </div>
+        <div class="value">
+          <h3 class="sub-title">段差の少ない動線</h3>
+          <p>入口から診察室までの段差を抑え、どなたにも通いやすい動線にしています。</p>
+        </div>
+      </div>
+
+      <div class="about-images">
+        <div class="ph interior-photo">
+          <img src="../images/about1.webp" alt="自然光の入る待合室の様子" width="1200" height="800" loading="lazy">
+        </div>
+        <div class="ph interior-photo">
+          <img src="../images/about2.webp" alt="間仕切りのある診察席の様子" width="1200" height="800" loading="lazy">
+        </div>
+      </div>
+      </div>
+      <p class="note stack-gap">院内の特徴は仮の内容です。本番では医院の実際の設備に合わせて差し替えます。</p>
+    </div>
+  </section>
+
+  <!-- アクセス -->
+  <section class="section" id="access">
+    <div class="container">
+      <h2 class="sec-title">アクセス</h2>
+      <dl class="info-list">
+        <div>
+          <dt>所在地</dt>
+          <dd><span data-clinic="postal">〒000-0000</span> <span data-clinic="address">○○市○○町0-0</span></dd>
+        </div>
+        <div>
+          <dt>電話</dt>
+          <dd><a class="js-tel" href="tel:0000000000" data-clinic="phone">00-0000-0000</a></dd>
+        </div>
+        <div>
+          <dt>診療時間</dt>
+          <dd><span data-clinic="hoursText">9:00〜18:00（仮）</span></dd>
+        </div>
+        <div>
+          <dt>休診日</dt>
+          <dd><span data-clinic="closedDays">日曜・祝日（仮）</span></dd>
+        </div>
+        <div>
+          <dt>駐車場</dt>
+          <dd><span data-clinic="parking">あり（○台・仮）</span></dd>
+        </div>
+      </dl>
+
+      <div class="route-block">
+        <h3 class="sub-title">最寄り駅からの道順</h3>
+        <ol class="flow-list">
+          <li><span class="flow-num">1</span><span>○○駅の東口を出て、駅前通りを北へ進みます（仮）。</span></li>
+          <li><span class="flow-num">2</span><span>○○交差点を左折し、住宅街の通りを直進します（仮）。</span></li>
+          <li><span class="flow-num">3</span><span>通り沿いの右手に当院があります。徒歩約○分です（仮）。</span></li>
+        </ol>
+      </div>
+
+      <div class="map-block">
+        <div class="ph map-photo">
+          <img src="../images/map.webp" alt="医院の周辺地図（仮の位置）" width="1200" height="800" loading="lazy">
+        </div>
+        <div class="map-actions">
+          <a class="btn btn-line" href="https://www.google.com/maps" target="_blank" rel="noopener">地図アプリで開く</a>
+        </div>
+        <p class="note fee-note">地図は仮の位置で表示しています。本番では医院の所在地に差し替えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <p class="to-top"><a class="btn btn-line" href="#top">上へ戻る</a></p>
+  </div>
+</main>
+
+<div class="page-guide">
+  <div class="container">
+    <a class="btn btn-fill js-tel" href="tel:0000000000">電話する</a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-name" data-clinic="name">○○歯科医院（仮）</p>
+    <div class="footer-info">
+      <p><span data-clinic="postal">〒000-0000</span> <span data-clinic="address">○○市○○町0-0</span></p>
+      <p>診療時間 <span data-clinic="hoursText">9:00〜18:00（仮）</span>／休診日 <span data-clinic="closedDays">日曜・祝日（仮）</span></p>
+      <p>電話 <a class="js-tel" href="tel:0000000000" data-clinic="phone">00-0000-0000</a></p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <ul>
+        <li><a href="../index.html">トップ</a></li>
+        <li><a href="../services/index.html">診療案内・料金</a></li>
+        <li><a href="index.html">医院紹介・アクセス</a></li>
+        <li><a href="../contact/index.html">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <div class="footer-bottom">
+      <p class="note"><a href="../privacy/index.html">プライバシーポリシー</a></p>
+      <p class="note">© 2026 <span data-clinic="name">○○歯科医院（仮）</span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
