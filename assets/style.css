@@ -1,0 +1,547 @@
+/* ○○歯科医院（仮） 試作サイト 共通スタイル
+   仕様書 章06の数値で統一する。
+   - 文字サイズは5段階だけ（スマホ／PC）: ページ大見出し 28/40px、セクション見出し 22/30px、
+     小見出し 18/20px、本文 16/17px、注記 13/14px。本文の行間1.9、見出しの行間1.4、見出しの字間0.04em。
+   - 余白は6段階だけ: 8・16・24・40・64・104px。セクション間はスマホ64px／PC104px、
+     見出しと本文の間は24px、カード内側はスマホ24px／PC40px。
+   - 色: 地色 #FAF8F4 と白、ネイビー #1F3A5F、淡いブルーグレー #DCE4EE（面と罫線）、
+     淡いゴールド #B89B5E は細い罫線とホバー時の下線だけに使う。純黒 #000 は使わない。
+   - 動きは3種だけ: 読み込み時のフェードアップ（12px・600ms・cubic-bezier(0.22,0.61,0.36,1)、
+     遅延は80ms刻みで最大3要素）、ホバー200ms、画像の拡大（1.00→1.03倍・6秒）。
+     「動きを減らす」設定では全て止める。
+   ※行間・字間・罫線の太さ・角丸・ヘッダー高さ・ボタン高さ・入力欄の高さは機能寸法として別に定める。 */
+
+/* 日本語Webフォント（自前配信・使う文字だけに絞った版）。再生成は tools/subset_fonts.py。
+   Noto Sans JP / Noto Serif JP（Google, SIL Open Font License 1.1） */
+@font-face {
+  font-family: "Noto Sans JP";
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/NotoSansJP-subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Serif JP";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/NotoSerifJP-subset.woff2") format("woff2");
+}
+
+:root {
+  --bg: #FAF8F4;
+  --white: #FFFFFF;
+  --navy: #1F3A5F;
+  --navy-hover: #2A4A73;
+  --navy-sub: #47617E;
+  --line: #DCE4EE;
+  --gold: #B89B5E;
+  --error: #A93226;
+  --fs-h1: 28px;
+  --fs-h2: 22px;
+  --fs-h3: 18px;
+  --fs-body: 16px;
+  --fs-note: 13px;
+  --header-h: 64px;
+}
+@media (min-width: 900px) {
+  :root {
+    --fs-h1: 40px;
+    --fs-h2: 30px;
+    --fs-h3: 20px;
+    --fs-body: 17px;
+    --fs-note: 14px;
+    --header-h: 88px;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--navy);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  -webkit-text-size-adjust: 100%;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--navy); }
+[id] { scroll-margin-top: 24px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* ---------- 共通の組み立て ---------- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 64px 0 0; }
+@media (min-width: 900px) {
+  .section { padding: 104px 0 0; }
+}
+.page-title { font-size: var(--fs-h1); }
+.sec-title { font-size: var(--fs-h2); margin-bottom: 24px; display: flex; align-items: center; gap: 16px; }
+.sec-title::before { content: ""; width: 4px; height: 1em; background: var(--gold); flex: none; }
+.sub-title { font-size: var(--fs-h3); }
+.note { font-size: var(--fs-note); color: var(--navy-sub); }
+.lead { max-width: 640px; }
+.narrow { max-width: 640px; }
+.narrow p + p { margin-top: 24px; }
+.narrow .sub-title + p { margin-top: 24px; }
+.stack-gap { margin-top: 40px; }
+.sec-title + .values, .sec-title + .cards { margin-top: 0; }
+.consent + .note { margin-top: 8px; }
+.section-link { margin-top: 40px; }
+
+/* ---------- ボタンとリンク ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 40px;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms, border-color 200ms;
+}
+.btn-fill { background: var(--navy); color: var(--white); border: 1px solid var(--navy); }
+.btn-fill:hover { background: var(--navy-hover); border-color: var(--navy-hover); }
+.btn-line { background: var(--white); color: var(--navy); border: 1px solid var(--navy); }
+.btn-line:hover { background: var(--bg); }
+.btn[disabled] { opacity: 0.6; cursor: default; }
+
+.text-link {
+  position: relative;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid var(--navy);
+  transition: border-color 200ms;
+}
+.text-link:hover { border-bottom-color: var(--gold); }
+/* 見た目を変えずにタップ領域を44px以上に広げる */
+.text-link::after, .page-guide a:not(.btn)::after { content: ""; position: absolute; left: -8px; right: -8px; top: -12px; bottom: -12px; }
+
+/* ---------- 動き ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.fade-up.d1 { animation-delay: 80ms; }
+.fade-up.d2 { animation-delay: 160ms; }
+.fade-up.d3 { animation-delay: 240ms; }
+
+/* ---------- 写真の枠（比率固定） ---------- */
+.ph { overflow: hidden; border-radius: 2px; }
+.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 6s ease;
+}
+.ph:hover img { transform: scale(1.03); }
+.hero-photo { aspect-ratio: 4 / 5; max-height: 45svh; }
+@media (min-width: 900px) {
+  .hero-photo { aspect-ratio: 16 / 9; max-height: none; }
+}
+.card-photo { aspect-ratio: 4 / 3; }
+.interior-photo { aspect-ratio: 3 / 2; }
+.map-photo { height: 280px; }
+@media (min-width: 900px) {
+  .map-photo { height: auto; aspect-ratio: 3 / 2; }
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header { background: var(--bg); border-bottom: 1px solid var(--line); }
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-right { display: flex; align-items: center; gap: 40px; }
+.main-nav { display: none; }
+@media (min-width: 1100px) {
+  .main-nav { display: block; }
+  .main-nav ul { display: flex; gap: 40px; }
+}
+.main-nav a {
+  display: inline-block;
+  padding: 8px 0;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 200ms;
+}
+.main-nav a:hover { border-bottom-color: var(--gold); }
+.main-nav a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 500; }
+.btn.js-tel::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  flex: none;
+  margin-right: 8px;
+  background: url("../images/icon-tel.svg") center / contain no-repeat;
+}
+.header-tel { display: inline-flex; width: 48px; height: 48px; padding: 0; }
+.btn.header-tel::before { margin-right: 0; }
+.header-tel .tel-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (min-width: 1100px) {
+  .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; }
+  .header-right { display: contents; }
+  .header-tel { justify-self: end; width: auto; height: 56px; padding: 0 40px; }
+  .btn.header-tel::before { margin-right: 8px; }
+  .header-tel .tel-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+}
+.menu-btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex: none;
+}
+.menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--navy);
+}
+.menu-btn span + span { margin-top: 8px; }
+@media (min-width: 1100px) {
+  .menu-btn { display: none; }
+}
+.mobile-nav { display: none; background: var(--white); border-bottom: 1px solid var(--line); }
+body.menu-open .mobile-nav { display: block; }
+@media (min-width: 1100px) {
+  .mobile-nav { display: none !important; }
+}
+.mobile-nav ul { padding: 8px 0 24px; }
+.mobile-nav a {
+  display: block;
+  padding: 16px 0;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-nav li:last-child a { border-bottom: none; }
+.mobile-nav a[aria-current="page"] { font-weight: 500; }
+
+/* ---------- フッター ---------- */
+.site-footer { background: var(--navy); color: var(--white); border-top: 1px solid var(--navy); padding: 40px 0 40px; }
+.site-footer a { color: var(--white); }
+@media (min-width: 900px) {
+  .site-footer { padding-top: 104px; }
+}
+.footer-info a, .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-name {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+.footer-info p + p { margin-top: 8px; }
+.footer-nav { margin-top: 24px; }
+.footer-nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+@media (min-width: 900px) {
+  .footer-nav ul { display: flex; flex-wrap: wrap; gap: 0 40px; }
+}
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.footer-nav a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+.site-footer .note { color: var(--white); }
+.footer-bottom {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  justify-content: space-between;
+}
+
+/* ---------- ヒーローとページ見出し ---------- */
+.hero { padding: 64px 0 0; }
+@media (min-width: 900px) {
+  .hero { padding: 104px 0 0; }
+}
+.hero-photo { margin: 40px auto 0; }
+@media (min-width: 900px) {
+  .hero-photo { margin-top: 64px; }
+}
+@media (min-width: 1100px) {
+  .hero-inner { display: grid; grid-template-columns: minmax(460px, 5fr) 7fr; gap: 40px; align-items: center; }
+  .hero-photo { margin: 0; }
+}
+.hero-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.page-head { padding: 64px 0 0; }
+@media (min-width: 900px) {
+  .page-head { padding: 104px 0 0; }
+}
+.page-head .lead { margin-top: 24px; }
+
+/* ---------- トップ：考え方・入口カード ---------- */
+.values { display: grid; gap: 40px; margin-top: 40px; }
+@media (min-width: 900px) {
+  .values { grid-template-columns: repeat(3, 1fr); }
+}
+.value { border-top: 1px solid var(--line); padding-top: 24px; }
+.value .sub-title { margin-bottom: 24px; }
+
+.cards { display: grid; gap: 24px; margin-top: 40px; }
+@media (min-width: 900px) {
+  .cards { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+.card {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 24px;
+  text-decoration: none;
+  transition: border-color 200ms;
+}
+@media (min-width: 900px) {
+  .card { padding: 40px; }
+}
+.card:hover { border-color: var(--navy); }
+.card .ph { display: block; }
+.card h3 { margin: 24px 0 8px; }
+
+/* ---------- 表 ---------- */
+.hours-block { margin-top: 64px; }
+.hours-block .sub-title { margin-bottom: 24px; }
+.hours-scroll { overflow-x: auto; }
+.hours-table { width: 100%; min-width: 640px; table-layout: fixed; border-collapse: collapse; background: var(--white); }
+.hours-table th, .hours-table td {
+  border: 1px solid var(--line);
+  padding: 8px;
+  text-align: center;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .hours-table th, .hours-table td { padding: 16px; }
+}
+.hours-table th { font-weight: 500; background: var(--line); }
+.hours-table th:first-child { width: 128px; }
+@media (min-width: 900px) {
+  .hours-table th:first-child { width: 160px; }
+}
+.hours-table td.closed { color: var(--navy-sub); }
+.hours-block .note { margin-top: 16px; }
+
+.fee-table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+.fee-table th, .fee-table td {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 16px;
+  font-size: var(--fs-body);
+  text-align: left;
+}
+.fee-table th { font-weight: 500; background: var(--line); }
+.fee-table td.amount { text-align: right; white-space: nowrap; }
+.fee-note { margin-top: 16px; }
+
+/* ---------- 2カラム ---------- */
+.split { display: grid; gap: 40px; }
+@media (min-width: 900px) {
+  .split { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .split.split-center { align-items: center; }
+}
+
+/* ---------- 番号つきリスト（初回の流れ・道順） ---------- */
+.flow-list { margin-top: 24px; border-top: 1px solid var(--line); }
+.flow-list li {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.flow-num { font-weight: 500; flex: none; min-width: 24px; }
+
+/* ---------- 定義リスト（アクセス） ---------- */
+.info-list { margin: 0; background: var(--line); padding: 8px 24px; }
+.info-list > div {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--white);
+}
+.info-list > div:last-child { border-bottom: none; }
+.info-list dt { font-weight: 500; }
+.info-list dd { margin: 0; }
+
+.about-images { display: grid; gap: 24px; margin-top: 40px; }
+@media (min-width: 900px) {
+  .about-images { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+.features-layout { display: grid; gap: 40px; margin-top: 40px; }
+@media (min-width: 900px) {
+  .features-layout { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+}
+.features-layout .values { margin-top: 0; }
+@media (min-width: 900px) {
+  .features-layout .values { grid-template-columns: 1fr; }
+}
+.features-layout .about-images { margin-top: 0; }
+@media (min-width: 900px) {
+  .features-layout .about-images { grid-template-columns: 1fr; gap: 24px; }
+}
+.section-photo { margin-top: 40px; max-width: 640px; }
+.route-block { margin-top: 40px; }
+.route-block .sub-title { margin-bottom: 24px; }
+.map-block { margin-top: 40px; }
+.map-actions { margin-top: 24px; }
+.greeting-sign { margin-top: 24px; }
+
+/* ---------- お問い合わせ ---------- */
+.contact-actions { display: grid; gap: 16px; margin: 40px auto 0; max-width: 640px; }
+@media (min-width: 900px) {
+  .contact-actions { grid-template-columns: 1fr 1fr; gap: 24px; max-width: 720px; }
+}
+.contact-actions .btn { width: 100%; padding: 0 16px; }
+.contact-note { margin: 24px auto 0; max-width: 640px; text-align: center; }
+
+#form .sec-title { max-width: 560px; margin-left: auto; margin-right: auto; justify-content: center; }
+.form { margin: 40px auto 0; max-width: 560px; }
+.field { margin-bottom: 24px; }
+.field label { display: block; font-weight: 500; margin-bottom: 8px; }
+.field .req { font-size: var(--fs-note); color: var(--error); margin-left: 8px; white-space: nowrap; }
+.field input[type="text"],
+.field input[type="email"],
+.field select,
+.field textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.field input[type="text"],
+.field input[type="email"],
+.field select { height: 56px; padding: 0 16px; }
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("../images/icon-select.svg");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px 16px;
+}
+.field textarea { min-height: 160px; padding: 16px; line-height: 1.9; resize: vertical; }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--error); }
+.field-error { display: none; margin-top: 8px; font-size: var(--fs-note); color: var(--error); }
+.field-error.show { display: block; }
+.consent { display: flex; gap: 16px; align-items: center; }
+.consent input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--navy);
+}
+.consent label { font-weight: 400; margin-bottom: 0; }
+.form-submit { margin-top: 40px; text-align: center; }
+.form-submit .btn { width: 100%; }
+.submit-error { display: none; margin-top: 24px; font-size: var(--fs-note); color: var(--error); }
+.submit-error.show { display: block; }
+.form-done {
+  display: none;
+  margin: 40px auto 0;
+  max-width: 560px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 40px 24px;
+}
+@media (min-width: 900px) {
+  .form-done { padding: 40px; }
+}
+.form-done.show { display: block; }
+.form-done .sub-title { margin-bottom: 24px; }
+
+/* ---------- ページ末尾の導線 ---------- */
+.page-guide { background: var(--line); padding: 64px 0; text-align: center; }
+.page-guide a:not(.btn) {
+  position: relative;
+  display: inline-block;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--navy);
+  transition: border-color 200ms;
+}
+.page-guide a:not(.btn):hover { border-bottom-color: var(--gold); }
+
+/* ---------- 動きを減らす設定では全て止める ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ph img { transform: none !important; }
+}
+
+/* ---------- ページの上へ戻る ---------- */
+.to-top { margin: 64px 0 8px; text-align: right; }
